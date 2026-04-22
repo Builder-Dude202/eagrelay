@@ -1,0 +1,4 @@
+Manifest-Version: 1.0
+Main-Class: net.lax1dude.eaglercraft.sp.relay.EaglerSPRelay
+Class-Path: .
+

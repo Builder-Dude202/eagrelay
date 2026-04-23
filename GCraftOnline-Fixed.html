@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="EaglercraftX 1.8 Online - Relay Connected" />
+<meta name="keywords" content="eaglercraft, eaglercraftx, minecraft, 1.8, 1.8.8, online, multiplayer" />
+<title>EaglercraftX 1.8 Online</title>
+<meta property="og:locale" content="en-US" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="EaglercraftX 1.8 Online" />
+<meta property="og:description" content="Play minecraft 1.8 online with relay server" />
+<script type="text/javascript">
+"use strict";
+
+// %%%%%%%%% launch options %%%%%%%%%%%%
+
+window.eaglercraftXOptsHints = {
+	hintsVersion: 1,
+	container: "game_frame",
+	worldsDB: "worlds",
+	relays: [
+		{ addr: "ws://127.0.0.1:6699", comment: "Local Relay Server (IPv4)", primary: true }
+	],
+	checkRelaysForUpdates: true
+};
+
+// %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+</script>
+<style type="eaglercraft" id="eaglercraftXClientSignature">data:application/octet-stream;base64,RUFHU0lHAAEyniBKnkJvKSKkdBTm7lt/O0qhv/YDshLezn/VyRxKnaJXHuSnaeL1KHX7n10tTsOcwQWbNbcYafn4zWGn/k6k+0picWIJVaf5b0R60KKzczUqUbMNuv7zm2DnVub6L30yXlDRgxw6UQ4nmw91txw7zWEqPFePcjnzjXEjrvqGq8koDA5BOa4MuuKhTM+/3KhhYNDIy4Fj82kcQGudkG92+aXexB3FYp677NqJmAwffDBMdytPViNKjgTGCaUnQSOgTvRYvOieBnTsW3MdlmuRvS9du3rGmneiI7jS1+6IC2KUEZLKOGyfjssSJrl8d5XvOrFckoVzQGjxt2JfhOc1AsQfiwgAAAAAAAD/Y2Bg7PubYfObYX3mRbc9mjM/5G2e3DNBRDM96w/X8R+e0RN3z085/7DtgP+aFZoMKnmpJXo5iRWGKaUpqXqpiek5qUXJRYlpJXplhvEWesk5mal5JQwCrgiJCAVDPQsGDpgeBgYGWQbmUiNLBlm3zIrUFIW8xNxUhZLE9GKF/DwFNz/HcIXi7My84u7ZLMeVG0u6usOseM52TrXVZt+R/+OS4Nk2bb7OTepO/w7fVD26eo8NW762jctfgWW33798dOjDvwhdiyYXXeEbzZkH1QTNJz2TdPgak3TCyuVB/LdtRrNsX17avU4u/XSosaTKkia/uaqBvm83vXj/I9z8eP9E4/vmLllLRWuOLVy36vl9cfZZp8+cmLNL9v21fbOBbhZweFInwsCSk1lcwqCfUVJSUGylr4/s/eT8XP2UHP3k/KJifaDv4pMSk7NLC/RAGg4dPL0F6OWiHAY9EnSmJJac+KT9DqLRCKYRpAol2IsyC0C6gWGMprnmaok5A0tmQVoxg3VSYlplUmpmSl5mqVFeYUVBdka5mWlFaWlSnolJYUFRmVlFYXFqRWZlUVluSU5lknmucVFhsnlxSWpe5dRuiywG7tLiVN30xJLU8sRKBk2YW6ACeiA79DLz9UG0vkpyZoqKvkpBYkmGStqRCXyoetVgek1Sy1KLchLzUrBq7CibooCqURmmMaU8NQkYqnnZmLryv3BJoOrShQdbTn5pSlpOYlGqLti1oDDH0M+6zmMqqn5VuP40PPosjr6chapPCaav3LgYh2P706PDUTUZwjSBbUotydBLLEpMz8/TA2a58vwiLGasXRp2EUfc5KWVFJfkA/Wn4rB/qezBaTj0gpVBYhU9iiF6t87vO40jepD0ImIKokunjPs9juBF0oUc0hB91StvyBF2KbqHIXoBBbngDNwEAAA=</style>
+</head>
+<body style="margin:0px;">
+<div style="margin:0px;width:100%;height:100%;font-family:sans-serif;display:flex;align-items:center;user-select:none;" id="launch_countdown_screen">
+	<div style="margin:auto;text-align:center;">
+		<h1 style="color:#0d47a1;font-size:3em;margin-bottom:0.5em;">🎮 GCraft!!! 1.8</h1>
+		<h2 style="color:#1976d2;font-size:1.5em;margin-bottom:1em;">Online Multiplayer Ready</h2>
+		<div style="color:#666;font-size:1.2em;margin-bottom:2em;">
+			<div>🔗 Relay: 127.0.0.1:6699</div>
+			<div>🌐 Protocol: WebSocket (ws://)</div>
+			<div>⚡ Status: Ready to Connect</div>
+		</div>
+		<div style="color:#999;font-size:0.9em;">
+			Loading game...<br>
+			<span id="launch_countdown_text">Please wait</span><br>
+			<span id="debug_info" style="color:#ff6b6b;font-size:0.8em;margin-top:10px;display:block;"></span>
+		</div>
+		<button onclick="showDebugInfo()" style="margin-top:15px;padding:8px 16px;background:#1976d2;color:white;border:none;border-radius:4px;cursor:pointer;">Show Debug Info</button>
+	</div>
+</div>
+<div style="display:none;" id="game_frame"></div>
+
+<script>
+// Debug functions for ChromeOS
+let debugMessages = [];
+let startTime = Date.now();
+
+function logDebug(message) {
+    debugMessages.push(`[${new Date().toLocaleTimeString()}] ${message}`);
+    console.log(message);
+    updateDebugDisplay();
+}
+
+function updateDebugDisplay() {
+    const debugEl = document.getElementById('debug_info');
+    if (debugEl && debugMessages.length > 0) {
+        debugEl.textContent = debugMessages[debugMessages.length - 1];
+    }
+}
+
+function showDebugInfo() {
+    const debugEl = document.getElementById('debug_info');
+    const allMessages = debugMessages.join('\n');
+    debugEl.innerHTML = '<pre style="background:#000;color:#0f0;padding:10px;border-radius:4px;max-height:200px;overflow:auto;font-size:10px;text-align:left;">' + allMessages + '</pre>';
+}
+
+// Error catching
+window.addEventListener('error', function(e) {
+    logDebug('JavaScript Error: ' + e.message + ' at ' + e.filename + ':' + e.lineno);
+});
+
+window.addEventListener('unhandledrejection', function(e) {
+    logDebug('Promise Error: ' + e.reason);
+});
+
+// Loading timeout
+setTimeout(function() {
+    logDebug('Loading timeout after 30 seconds - game may have failed to load');
+    document.getElementById('launch_countdown_text').textContent = 'Loading timeout - check debug info';
+}, 30000);
+
+// Check if game frame exists
+setTimeout(function() {
+    const gameFrame = document.getElementById('game_frame');
+    if (gameFrame) {
+        logDebug('Game frame found, checking for content...');
+        if (gameFrame.children.length === 0) {
+            logDebug('Game frame is empty - EaglercraftX may not be loading');
+        } else {
+            logDebug('Game frame has content - game should be loading');
+        }
+    } else {
+        logDebug('ERROR: Game frame not found!');
+    }
+}, 2000);
+
+logDebug('Page loaded, starting EaglercraftX initialization...');
+logDebug('Relay server: ws://127.0.0.1:6699');
+logDebug('Browser: ' + navigator.userAgent);
+</script>
+</body>
+</html>

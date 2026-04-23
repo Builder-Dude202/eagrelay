@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EaglercraftX 1.8 - Relay Configured</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 20px;
+            background: #1a1a1a;
+            color: #ffffff;
+            font-family: Arial, sans-serif;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: #2a2a2a;
+            padding: 20px;
+            border-radius: 8px;
+        }
+        .info-box {
+            background: #0d47a1;
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 15px;
+        }
+        .success {
+            background: #2e7d32;
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 15px;
+        }
+        h1 { color: #64b5f6; }
+        h2 { color: #90caf9; }
+        code {
+            background: #1a1a1a;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+        }
+        textarea {
+            width: 100%;
+            height: 120px;
+            padding: 10px;
+            background: #1a1a1a;
+            color: #00ff00;
+            border: 1px solid #444;
+            border-radius: 5px;
+            font-family: 'Courier New', monospace;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎮 EaglercraftX 1.8 Relay Configuration</h1>
+        
+        <div class="success">
+            ✅ <strong>Relay Server:</strong> thisisarelay.me:6699<br>
+            ✅ <strong>Status:</strong> Ready to Connect
+        </div>
+
+        <h2>📋 Your Relay Configuration</h2>
+        <p>Copy and save this in your EaglercraftX HTML file:</p>
+        
+        <textarea readonly>// Add this to your HTML's <script> section
+window.RELAY_SERVER = 'ws://thisisarelay.me:6699';</textarea>
+
+        <h2>🚀 How to Use</h2>
+        <ol>
+            <li><strong>Open</strong> your EaglercraftX HTML file with a text editor (Notepad, VSCode, etc.)</li>
+            <li><strong>Find</strong> the section that says <code>&lt;script&gt;</code></li>
+            <li><strong>Paste</strong> the configuration above into that section</li>
+            <li><strong>Save</strong> the file</li>
+            <li><strong>Open</strong> the HTML file in your browser</li>
+            <li><strong>Play!</strong> Connect to worlds through the relay</li>
+        </ol>
+
+        <h2>⚙️ Relay Settings</h2>
+        <table style="width:100%; border-collapse: collapse;">
+            <tr style="background: #3a3a3a;">
+                <td style="padding: 10px; border: 1px solid #444;"><strong>Server Address</strong></td>
+                <td style="padding: 10px; border: 1px solid #444;">thisisarelay.me</td>
+            </tr>
+            <tr style="background: #2a2a2a;">
+                <td style="padding: 10px; border: 1px solid #444;"><strong>Port</strong></td>
+                <td style="padding: 10px; border: 1px solid #444;">6699</td>
+            </tr>
+            <tr style="background: #3a3a3a;">
+                <td style="padding: 10px; border: 1px solid #444;"><strong>Type</strong></td>
+                <td style="padding: 10px; border: 1px solid #444;">WebSocket (ws://)</td>
+            </tr>
+            <tr style="background: #2a2a2a;">
+                <td style="padding: 10px; border: 1px solid #444;"><strong>Players Per IP</strong></td>
+                <td style="padding: 10px; border: 1px solid #444;">128 connections</td>
+            </tr>
+            <tr style="background: #3a3a3a;">
+                <td style="padding: 10px; border: 1px solid #444;"><strong>Worlds Per IP</strong></td>
+                <td style="padding: 10px; border: 1px solid #444;">32 worlds max</td>
+            </tr>
+        </table>
+
+        <h2>❓ Troubleshooting</h2>
+        <ul>
+            <li><strong>Won't connect?</strong> → Make sure the relay server is running: <code>java -jar sp-relay.jar</code></li>
+            <li><strong>Getting errors?</strong> → Try using <code>wss://thisisarelay.me:6699</code> instead (secure connection)</li>
+            <li><strong>Still broken?</strong> → Check that your firewall allows port 6699</li>
+        </ul>
+
+        <h2>👉 Next Step</h2>
+        <p>Do you have an existing EaglercraftX HTML file you need to modify? If so:</p>
+        <ol>
+            <li>Upload/share the file</li>
+            <li>I'll modify it for you (add the relay configuration)</li>
+            <li>You download it and use it</li>
+        </ol>
+    </div>
+
+    <!-- RELAY SERVER CONFIGURATION -->
+    <script>
+        // ===== RELAY SERVER SETTINGS =====
+        window.RELAY_SERVER = 'ws://thisisarelay.me:6699';
+        window.RELAY_CONFIG = {
+            address: 'thisisarelay.me',
+            port: 6699,
+            protocol: 'ws',
+            useSSL: false
+        };
+        // =====================================
+    </script>
+</body>
+</html>

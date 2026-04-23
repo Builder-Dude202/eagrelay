@@ -105,7 +105,7 @@ public class EaglerSPRelay extends WebSocketServer {
     public static void main(String[] args) {
         try {
             int port = 6699;
-            
+
             if (args.length > 0) {
                 try {
                     port = Integer.parseInt(args[0]);
@@ -114,10 +114,12 @@ public class EaglerSPRelay extends WebSocketServer {
                 }
             }
 
-            EaglerSPRelay server = new EaglerSPRelay(port);
+            // Bind to all IPv4 interfaces (0.0.0.0) instead of localhost
+            InetSocketAddress bindAddress = new InetSocketAddress("0.0.0.0", port);
+            EaglerSPRelay server = new EaglerSPRelay(bindAddress);
             server.start();
-            logger.info("[SERVER]: EaglerCraft Relay Server started successfully");
-            
+            logger.info("[SERVER]: EaglerCraft Relay Server started successfully on {}:{}", bindAddress.getHostString(), port);
+
         } catch (Exception ex) {
             logger.error("[SERVER]: Failed to start relay server", ex);
             System.exit(1);
